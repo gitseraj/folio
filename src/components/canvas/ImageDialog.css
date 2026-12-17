@@ -1,0 +1,156 @@
+.image-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.image-dialog__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.image-dialog__label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.image-dialog__input {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  outline: none;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  transition:
+    border-color 120ms var(--ease),
+    box-shadow 120ms var(--ease);
+}
+
+.image-dialog__input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.image-dialog__input:focus {
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--text) 5%, transparent);
+}
+
+.image-dialog__or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-tertiary);
+  font-size: 11px;
+}
+
+.image-dialog__or::before,
+.image-dialog__or::after {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  content: "";
+}
+
+.image-dialog__upload-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.image-dialog__upload {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 120ms var(--ease),
+    color 120ms var(--ease);
+}
+
+.image-dialog__upload:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.image-dialog__file {
+  display: none;
+}
+
+.image-dialog__remove {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.image-dialog__remove:hover {
+  color: var(--danger);
+}
+
+.image-dialog__hint {
+  color: var(--text-tertiary);
+  font-size: 11.5px;
+}
+
+.image-dialog__error {
+  color: var(--danger);
+  font-size: 12px;
+}
+
+.image-dialog__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.image-dialog__button {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition:
+    background-color 120ms var(--ease),
+    color 120ms var(--ease);
+}
+
+.image-dialog__button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.image-dialog__button--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.image-dialog__button--primary:hover {
+  background: var(--accent-hover);
+  color: var(--accent-text);
+}

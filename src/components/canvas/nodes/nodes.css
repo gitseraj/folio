@@ -1,0 +1,438 @@
+.folio-node {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 24px;
+  border-radius: 8px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  outline: none;
+}
+
+.folio-node__body {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.folio-node::after {
+  position: absolute;
+  z-index: 2;
+  inset: -1px;
+  border-radius: 9px;
+  box-shadow: 0 0 0 0 transparent;
+  content: "";
+  pointer-events: none;
+  transition: box-shadow 120ms var(--ease);
+}
+
+.folio-node:hover::after {
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+
+.folio-node.is-selected::after,
+.folio-node.is-editing::after {
+  box-shadow: 0 0 0 1.5px var(--focus);
+}
+
+.folio-node--text .folio-node__body {
+  padding: 8px 10px;
+}
+
+.folio-node--heading .folio-node__body {
+  padding: 4px 8px;
+}
+
+.folio-node--list .folio-node__body {
+  padding: 8px 10px;
+}
+
+.folio-node--table .folio-node__body,
+.folio-node--image .folio-node__body,
+.folio-node--shape .folio-node__body {
+  overflow: hidden;
+  padding: 0;
+}
+
+.folio-node--group {
+  border: 1px dashed var(--border-strong);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface-sunken) 52%, transparent);
+}
+
+.folio-node--group.is-selected {
+  border-color: var(--text-tertiary);
+}
+
+.folio-node--group .folio-node__body {
+  position: relative;
+  padding: 0;
+}
+
+/* Shared text editing */
+
+.folio-text__content,
+.folio-heading {
+  min-height: 1.5em;
+  outline: none;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.folio-text__content {
+  cursor: text;
+}
+
+.folio-text__input,
+.folio-heading__input {
+  display: block;
+  width: 100%;
+  min-height: 1.2em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  font-style: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  text-decoration: inherit;
+  resize: none;
+  field-sizing: content;
+  overflow: hidden;
+  cursor: text;
+}
+
+.folio-placeholder {
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
+
+/* Lists */
+
+.folio-list {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  gap: 4px;
+  cursor: text;
+}
+
+.folio-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.folio-list__marker {
+  flex: none;
+  width: 18px;
+  color: var(--text-secondary);
+  text-align: right;
+  user-select: none;
+}
+
+.folio-list__check {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--accent-text);
+  transition:
+    background-color 120ms var(--ease),
+    border-color 120ms var(--ease);
+}
+
+.folio-list__check:hover {
+  border-color: var(--text-tertiary);
+}
+
+.folio-list__check.is-checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.folio-list__text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.folio-list__item.is-complete .folio-list__text {
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+}
+
+.folio-list__input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.folio-list__add {
+  align-self: flex-start;
+  margin: 2px 0 0 26px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  text-align: left;
+}
+
+.folio-list__add:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+/* Tables */
+
+.folio-table-wrap {
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  overflow: auto;
+}
+
+.folio-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.folio-table th,
+.folio-table td {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  overflow-wrap: anywhere;
+  text-align: left;
+  vertical-align: top;
+}
+
+.folio-table th,
+.folio-table .is-header {
+  background: var(--surface-sunken);
+  font-weight: 600;
+}
+
+.folio-table .is-header-column {
+  background: var(--surface-sunken);
+  font-weight: 600;
+}
+
+.folio-table__input {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.folio-table__actions {
+  display: flex;
+  gap: 4px;
+  padding: 6px 0 0;
+}
+
+.folio-table__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.folio-table__action:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+/* Images */
+
+.folio-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.folio-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+.folio-image.is-empty {
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-sunken);
+}
+
+.folio-image__placeholder {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Shapes */
+
+.folio-shape {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.folio-shape__graphic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.folio-shape__label,
+.folio-shape__input {
+  position: relative;
+  z-index: 1;
+  max-width: 82%;
+  padding: 4px 8px;
+  overflow-wrap: anywhere;
+}
+
+.folio-shape__input {
+  width: 82%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+/* Groups */
+
+.folio-group {
+  position: absolute;
+  top: 7px;
+  left: 10px;
+  z-index: 1;
+  max-width: calc(100% - 20px);
+}
+
+.folio-group__label {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text-tertiary);
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.folio-group__input {
+  width: 140px;
+  max-width: 100%;
+  padding: 0 2px;
+  border: 0;
+  outline: none;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 550;
+}
+
+/* React Flow controls */
+
+.folio-handle.react-flow__handle {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  opacity: 0;
+  transition: opacity 120ms var(--ease);
+}
+
+.folio-node:hover .folio-handle.react-flow__handle,
+.folio-node.is-selected .folio-handle.react-flow__handle {
+  opacity: 1;
+}
+
+.folio-resize-line {
+  border-color: var(--focus);
+}
+
+.folio-resize-handle {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--focus);
+  border-radius: 2px;
+  background: var(--surface);
+}
+
+.react-flow__node {
+  font-family: var(--font-sans);
+}
+
+.react-flow__node.dragging {
+  cursor: grabbing;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--text);
+  stroke-width: 1.8;
+}
+
+.react-flow__edge-textbg {
+  fill: var(--surface);
+}

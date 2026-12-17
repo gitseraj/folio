@@ -1,0 +1,176 @@
+.command-bar {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  z-index: 10;
+  width: min(720px, calc(100% - 32px));
+  transform: translateX(-50%);
+}
+
+.command-bar__notice {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0 4px 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.command-bar__notice svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--text-tertiary);
+}
+
+.command-bar__notice--error {
+  border-color: color-mix(in srgb, var(--danger) 28%, var(--border));
+  color: var(--danger);
+}
+
+.command-bar__notice--error svg {
+  color: var(--danger);
+}
+
+.command-bar__notice--listening {
+  color: var(--text);
+}
+
+.command-bar__pulse {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--danger);
+  animation: command-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes command-pulse {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}
+
+.command-bar__mic--active {
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  color: var(--danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .command-bar__pulse {
+    animation: none;
+  }
+}
+
+.command-bar__spinner {
+  animation: command-spin 900ms linear infinite;
+}
+
+@keyframes command-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .command-bar__spinner {
+    animation: none;
+  }
+}
+
+.command-bar__surface {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  transition: border-color 140ms var(--ease);
+}
+
+.command-bar__surface:focus-within {
+  border-color: var(--border-strong);
+  box-shadow:
+    var(--shadow-md),
+    0 0 0 3px color-mix(in srgb, var(--text) 5%, transparent);
+}
+
+.command-bar__input {
+  flex: 1;
+  width: 100%;
+  min-height: 32px;
+  max-height: 120px;
+  padding: 6px 0 5px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.45;
+  resize: none;
+}
+
+.command-bar__input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.command-bar__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.command-bar__mic {
+  width: 32px;
+  height: 32px;
+}
+
+.command-bar__send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-text);
+  transition:
+    background-color 120ms var(--ease),
+    color 120ms var(--ease),
+    opacity 120ms var(--ease);
+}
+
+.command-bar__send:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.command-bar__send:disabled {
+  background: var(--hover);
+  color: var(--text-tertiary);
+  opacity: 1;
+}
+
+@media (max-width: 560px) {
+  .command-bar {
+    bottom: 16px;
+    width: calc(100% - 20px);
+  }
+
+  .command-bar__surface {
+    padding-left: 12px;
+  }
+}
